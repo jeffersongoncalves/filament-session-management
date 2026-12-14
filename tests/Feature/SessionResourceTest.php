@@ -1,5 +1,6 @@
 <?php
 
+use Filament\Actions\Testing\TestAction;
 use JeffersonGoncalves\Filament\SessionManagement\Resources\Sessions\Pages\ListSessions;
 use JeffersonGoncalves\Filament\SessionManagement\Resources\Sessions\Pages\ViewSession;
 use JeffersonGoncalves\Filament\SessionManagement\Resources\Sessions\SessionResource;
@@ -51,8 +52,7 @@ it('hides the revoke action for the current session', function () {
     $session = makeSession();
     app('session')->setId($session->id);
 
-    Livewire::test(ListSessions::class)
-        ->assertTableActionHidden('revoke', $session);
+    Livewire::test(ListSessions::class)->assertActionHidden(TestAction::make('revoke')->table($session));
 });
 
 it('revokes sessions in bulk but keeps the current one', function () {
